@@ -2,36 +2,35 @@
 <html>
 
 <head>
-    <meta charset="utf-8">
+    <meta charset="utf-8" />
     <title>BodhiTimes CMS</title>
+    <!-- Netlify CMS -->
+    <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
+    <!-- Netlify Identity Widget -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 
 <body>
-    <!-- Netlify Identity Widget -->
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
+    <h1>BodhiTimes CMS</h1>
 
     <script>
         // Initialize Netlify Identity
         if (window.netlifyIdentity) {
             window.netlifyIdentity.on("init", user => {
                 if (!user) {
-                    // show login/signup modal automatically
+                    // Show login/signup modal
                     window.netlifyIdentity.open();
                 }
             });
 
-            // Redirect after login
             window.netlifyIdentity.on("login", user => {
+                // Redirect to CMS after login
                 document.location.href = "/admin/";
             });
 
-            // Redirect after logout
             window.netlifyIdentity.on("logout", () => {
                 document.location.href = "/";
             });
-
-            window.netlifyIdentity.init();
         }
     </script>
 </body>
