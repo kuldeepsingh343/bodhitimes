@@ -1,18 +1,17 @@
 backend:
   name: git-gateway
-  branch: main   # your main branch name
+  branch: main
 
-media_folder: "public/uploads"
-public_folder: "/uploads"
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
 
 collections:
-  - name: "news"
-    label: "News Articles"
-    folder: "content/news"
+  - name: "posts"
+    label: "Blog Posts"
+    folder: "content/posts"
     create: true
     slug: "{{slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Date", name: "date", widget: "datetime" }
-      - { label: "Category", name: "category", widget: "select", options: ["Fact Check","देश-विदेश","राजनीति","खेल जगत","मनोरंजन","टेक्नोलॉजी अपडेट"] }
       - { label: "Body", name: "body", widget: "markdown" }
